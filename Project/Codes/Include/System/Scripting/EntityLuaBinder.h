@@ -26,6 +26,10 @@ struct LuaEntityHandle {
   Atrum::Entity *ptr = nullptr;
 };
 
+/// ハンドルが指すエンティティが生存していればそのポインタ、そうでなければ nullptr。
+/// 他の Lua バインダー（AtomFLuaBinder など）が解放済みポインタを触らないために使う。
+Atrum::Entity *LiveEntity(const LuaEntityHandle &handle);
+
 /// スクリプトフックへ渡す self を作る。
 /// onResolve 時点ではエンティティがシーン所有リストへ入っていないことがあるため、
 /// mayBeUnadopted=true で「採用待ち」として有効扱いにする（採用後はシーン走査で確認される）。

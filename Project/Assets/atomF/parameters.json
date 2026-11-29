@@ -80,7 +80,8 @@
     "shotReplacement": {
       "variantName": "runner",
       "flightSeconds": 1.0,
-      "stopSeconds": 0.3
+      "stopSeconds": 0.3,
+      "scriptPath": "atomF/enemy_launched.lua"
     },
     "chainExplosion": {
       "shrinkDurationSeconds": 0.6

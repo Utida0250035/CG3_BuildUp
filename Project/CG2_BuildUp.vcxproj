@@ -530,7 +530,6 @@ xcopy /E /I /Y "$(ProjectDir)..\EditorAssets" "$(TargetDir)..\EditorAssets\"</Co
     <ClCompile Include="Codes\Source\System\AtomF\AtomFPlayerBulletHitAttach.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFEnemyHitAttach.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFMeshModelAttach.cpp" />
-    <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFEnemyLaunched.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFEnemyKnockback.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFEnemyKnockbackFx.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFBossHealthBarDraw.cpp" />
@@ -1051,6 +1050,7 @@ xcopy /E /I /Y "$(ProjectDir)..\EditorAssets" "$(TargetDir)..\EditorAssets\"</Co
     <ClCompile Include="Codes\Source\System\Entity\Components\CmpRotator.cpp" />
     <ClCompile Include="Codes\Source\System\Entity\Components\CmpScriptUpd.cpp" />
     <ClCompile Include="Codes\Source\System\Entity\UpdCmpGroupUtil.cpp" />
+    <ClCompile Include="Codes\Source\System\Scripting\AtomFLuaBinder.cpp" />
     <ClCompile Include="Codes\Source\System\Scripting\EngineLuaBinder.cpp" />
     <ClCompile Include="Codes\Source\System\Scripting\EntityLuaBinder.cpp" />
     <ClCompile Include="Codes\Source\System\Scripting\ScriptSceneContext.cpp" />
@@ -1512,6 +1512,7 @@ xcopy /E /I /Y "$(ProjectDir)..\EditorAssets" "$(TargetDir)..\EditorAssets\"</Co
     <ClInclude Include="Codes\Include\System\Entity\Components\CmpRotator.h" />
     <ClInclude Include="Codes\Include\System\Entity\Components\CmpScriptUpd.h" />
     <ClInclude Include="Codes\Include\System\Entity\UpdCmpGroupUtil.h" />
+    <ClInclude Include="Codes\Include\System\Scripting\AtomFLuaBinder.h" />
     <ClInclude Include="Codes\Include\System\Scripting\EngineLuaBinder.h" />
     <ClInclude Include="Codes\Include\System\Scripting\EntityLuaBinder.h" />
     <ClInclude Include="Codes\Include\System\Scripting\ScriptSceneContext.h" />
@@ -1534,7 +1535,7 @@ xcopy /E /I /Y "$(ProjectDir)..\EditorAssets" "$(TargetDir)..\EditorAssets\"</Co
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFBoss.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFBossShockwave.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemyProjectile.h" />
-    <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemyLaunched.h" />
+    <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemyLaunchData.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemyShooter.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemySpawnIn.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFStageDirector.h" />

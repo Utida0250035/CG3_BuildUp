@@ -8,7 +8,6 @@
 #include "System/AtomF/AtomFSe.h"
 #include "System/AtomF/CmpAtomFEnemyChainExplosion.h"
 #include "System/AtomF/CmpAtomFEnemyKnockback.h"
-#include "System/AtomF/CmpAtomFEnemyLaunched.h"
 #include "System/AtomF/CmpAtomFEnemySpawnIn.h"
 #include "System/AtomF/CmpAtomFEnemyTargetedPanic.h"
 #include "System/AtomF/CmpAtomFEnemyVariant.h"
@@ -70,7 +69,7 @@ void CmpAtomFEnemyShooter::Fire() {
   const Math::Vector3 muzzle = origin + lockedDirection_ * 0.35f;
 
   // 弾を別種の雑魚そのものに置き換える設定があれば、その雑魚を撃ち出す。
-  // 一定時間飛んで止まり、その後は種類本来の挙動（runner なら自機へ走る）に移る。
+  // 飛行→停止→種類本来の挙動（runner なら自機へ走る）への進行は Lua（scriptPath）が担う。
   const AtomF::EnemyShotReplacementParameters &replacement =
       AtomF::ParametersRuntime::Instance().Enemy().shotReplacement;
   const AtomF::EnemyVariantParameters *replacementVariant =
@@ -79,14 +78,13 @@ void CmpAtomFEnemyShooter::Fire() {
           : AtomF::FindEnemyVariantByName(replacement.variantName);
   if (replacementVariant != nullptr) {
     static int launchedSerial = 1000000;
-    std::unique_ptr<Entity> launched = AtomF::CreateEnemyEntity(
-        *replacementVariant, muzzle, ++launchedSerial, /*withSpawnIn=*/false);
-    if (CmpAtomFEnemyLaunched *launch =
-            launched->GetUpdCmp<CmpAtomFEnemyLaunched>()) {
-      launch->Launch(lockedDirection_ * shotSpeed_, replacement.flightSeconds,
-                     replacement.stopSeconds);
-    }
-    AtomF::EnqueueSceneEntityAdopt(std::move(launched));
+    AtomF::EnemyLaunchSpec launch{};
+    launch.velocityXZ = lockedDirection_ * shotSpeed_;
+    launch.flightSeconds = replacement.flightSeconds;
+    launch.stopSeconds = replacement.stopSeconds;
+    launch.scriptPath = replacement.scriptPath;
+    AtomF::EnqueueSceneEntityAdopt(AtomF::CreateEnemyEntity(
+        *replacementVariant, muzzle, ++launchedSerial, &launch));
   } else {
     AtomF::SpawnEnemyProjectile(muzzle, lockedDirection_, shotSpeed_,
                                 shotRadius_,

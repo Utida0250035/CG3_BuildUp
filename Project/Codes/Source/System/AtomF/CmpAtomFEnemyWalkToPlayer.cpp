@@ -5,13 +5,14 @@
 #include "System/AtomF/AtomFScenePlayerLocator.h"
 #include "System/AtomF/CmpAtomFEnemyChainExplosion.h"
 #include "System/AtomF/CmpAtomFEnemyKnockback.h"
-#include "System/AtomF/CmpAtomFEnemyLaunched.h"
+#include "System/AtomF/CmpAtomFEnemyLaunchData.h"
 #include "System/AtomF/CmpAtomFEnemyPeriodicCharge.h"
 #include "System/AtomF/CmpAtomFEnemyShooter.h"
 #include "System/AtomF/CmpAtomFEnemySpawnIn.h"
 #include "System/AtomF/CmpAtomFEnemyTargetedPanic.h"
 #include "System/AtomF/CmpAtomFEnemyVariant.h"
 #include "System/DeltaTime.h"
+#include "System/Entity/Components/CmpScriptUpd.h"
 #include "System/Entity/Entity.h"
 
 #include <algorithm>
@@ -72,11 +73,17 @@ void CmpAtomFEnemyWalkToPlayer::Update() {
     }
   }
 
-  // 弾として撃ち出された直後（飛行中・停止中）は歩かない。
-  if (RefOwner().HasUpdCmp<CmpAtomFEnemyLaunched>()) {
-    if (const CmpAtomFEnemyLaunched *launched =
-            RefOwner().GetUpdCmp<CmpAtomFEnemyLaunched>();
-        launched != nullptr && launched->BlocksLocomotion()) {
+  // 弾として撃ち出された直後（飛行中・停止中）は歩かない。切り替えは Lua が行う。
+  // 制御スクリプトが無効化されている場合は、歩行が固着しないよう抑制を無視する。
+  if (RefOwner().HasUpdCmp<CmpAtomFEnemyLaunchData>()) {
+    const CmpAtomFEnemyLaunchData *launchData =
+        RefOwner().GetUpdCmp<CmpAtomFEnemyLaunchData>();
+    const CmpScriptUpd *script = RefOwner().HasUpdCmp<CmpScriptUpd>()
+                                     ? RefOwner().GetUpdCmp<CmpScriptUpd>()
+                                     : nullptr;
+    const bool scriptAlive = script != nullptr && !script->IsDisabled();
+    if (launchData != nullptr && launchData->IsLocomotionLocked() &&
+        scriptAlive) {
       return;
     }
   }

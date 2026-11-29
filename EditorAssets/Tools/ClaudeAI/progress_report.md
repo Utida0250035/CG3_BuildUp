@@ -3157,3 +3157,15 @@ develop 上で雑魚（全種 Hp1・耐久系なし）・ボス（Hp128）・演
 - 追記（同セッション）: ユーザー指示によりボス戦の増援上限 `kMaxAliveEnemies`（`CmpAtomFStageDirector.cpp`）を 9 → 64 に変更。用途: 射手が撃ち出す runner が雑魚数に数えられても増援が止まりにくくするため。ビルド未実施。
 
 - 追記（同セッション）: ユーザー指示によりボス戦の増援間隔 `boss.reinforcementIntervalSeconds`（`parameters.json`）を 8.0 → 16.0 秒に変更（2 倍）。用途: 増援上限 64 体化との釣り合いを JSON で調整するため。データのみの変更。
+
+---
+
+## セッション 2026-11-29（atomF: 弾→runner 置き換えのロジックを Lua へ移行）
+
+`game-logic-via-script.md` に沿っていなかった前回実装（C++ の `CmpAtomFEnemyLaunched` にロジック）を、バインド追加＋Lua 実装へ書き直した。
+
+- 事前調査: Lua 基盤（`CmpScriptUpd`・`Entity:translate`・`Entities.spawn`）は既に動作。足りなかったのは atomF 雑魚の状態の読み取りと歩行抑制のみ。ドキュメント（roadmap の Script 節 `[-]`、`Scripts/README.md`「Phase 2 予定」）は実態に追いついていない。
+- C++（基盤のみ）: `CmpAtomFEnemyLaunchData`（データ保持。ロジックなし）、`AtomFLuaBinder`（`AtomF.getEnemyLaunch` / `setEnemyLocomotionLocked` / `isEnemyInterrupted`）、`EntityLuaBinder` に `LiveEntity` を公開、`CmpAtomFEnemyWalkToPlayer` の歩行ゲート（制御スクリプトが無効化されたら抑制を無視して固着を防ぐ）、`CreateEnemyEntity` に `EnemyLaunchSpec`。
+- Lua（ロジック）: `Project/Assets/Scripts/atomF/enemy_launched.lua`（飛行→停止→歩行ロック解除、爆散・吹き飛び・焦り中は進行停止）。スクリプトは `parameters.json` の `enemy.shotReplacement.scriptPath` で差し替え可能。型定義 `Scripts/_api/atomF.d.lua`。
+- 残課題: 既存の atomF の雑魚・ボスの挙動（C++ コンポーネント）は Lua 移行していない。移行方針は別途確認。
+- ビルド未実施・Lua 実行未確認・静的矛盾チェック済み（vcxproj 登録、宣言・実装・include の照合）。
