@@ -3171,3 +3171,13 @@ develop 上で雑魚（全種 Hp1・耐久系なし）・ボス（Hp128）・演
 - ビルド未実施・Lua 実行未確認・静的矛盾チェック済み（vcxproj 登録、宣言・実装・include の照合）。
 
 - 追記（同セッション）: roadmap の Script 節と `Project/Assets/Scripts/README.md` を実態に合わせて更新（ドキュメントのみ）。`CmpScriptUpd` によるランタイム読込・各バインダー・実利用を `[x]` にし、Draw／Behaviors 雛形の実行、ホットリロード、atomF 既存挙動の Lua 移行は `[-]`（保留）として明記。
+
+---
+
+## セッション 2026-11-29（atomF: ゲームロジックの Lua 移行・フェーズ1 バインド整備）
+
+方針（ユーザー確認済み）: バインド整備 → 雑魚 → 進行役 → ボスの順に段階移行。各フェーズ後に Windows で動作確認してから次へ。C++ 版と Lua 版は `parameters.json` のフラグで切り替えられるようにする（フェーズ2で導入）。
+
+- フェーズ1（今回）: `AtomFLuaBinder` に次を追加（既存挙動は変更なし）。`getEnemyVariant` / `getEnemyVariantByName` / `getEnemyParams`（パラメータ読み取り）、`getPlayer` / `getEnemyStatus`（参照・状態）、`setDrawOffset` / `clearTelegraph` / `addTelegraphLine` / `addTelegraphRing`（メッシュ震え・予告）、`spawnProjectile` / `spawnEnemy`（生成）、`playEffect` / `playSe`（演出）。型定義 `Scripts/_api/atomF.d.lua`、README を更新。
+- 未確認: ビルド（sol2 のテンプレート・戻り値型）、Lua からの呼び出し。ボス用のバインド（ボス Hp・ダメージ窓口・ボスパラメータ・カメラシェイク）はフェーズ4で追加する。
+- ビルド未実施・静的矛盾チェック済み（宣言・include・名前空間の照合）。

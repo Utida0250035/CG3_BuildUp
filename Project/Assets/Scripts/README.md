@@ -20,7 +20,7 @@
 |------|------|--------|
 | `Vec3` / `Quat` / `Entity` / `Entities` | 値型・エンティティ操作（検索・生成 `Entities.spawn`・破棄・位置・タグ・体力など） | `_api/entity.d.lua` |
 | `Input` / `SceneFlow` / `Ui` | 入力判定・シーン遷移・スプライト描画 | `EngineLuaBinder.cpp` |
-| `AtomF` | atomF の雑魚（撃ち出し情報・歩行ロック・割り込み判定） | `_api/atomF.d.lua` |
+| `AtomF` | atomF 用: パラメータ読み取り・自機取得・雑魚の状態・予告線とメッシュ震えの指示・弾と雑魚の生成・パーティクル／SE | `_api/atomF.d.lua` |
 
 ## フォルダ
 
