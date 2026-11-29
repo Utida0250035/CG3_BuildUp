@@ -89,6 +89,8 @@ struct EnemyVariantParameters {
   float colorR = 0.92f;
   float colorG = 0.28f;
   float colorB = 0.25f;
+  /// 種類ごとの表示モデル名。空なら enemy.modelName を使う。
+  std::string modelName;
   /// >0 で自機の周りを回りながら近づく（周回半径。時間とともに orbitShrinkPerSecond で縮む）。
   float orbitRadiusMeters = 0.0f;
   float orbitShrinkPerSecond = 0.25f;
@@ -140,8 +142,10 @@ struct BossParameters {
   /// 自機とこの距離（中心間）以内では前進せず待機する。
   float holdDistanceMeters = 3.0f;
   float colorR = 0.55f;
-  float colorG = 0.12f;
-  float colorB = 0.75f;
+  float colorG = 0.002f;
+  float colorB = 0.008f;
+  /// ボスの表示モデル名。空なら enemy.modelName を使う。
+  std::string modelName;
   /// 自機弾 1 発・敵爆発 1 回あたりのダメージ。
   int bulletDamage = 2;
   int explosionDamage = 8;

@@ -17,6 +17,7 @@
 #include "System/AtomF/CmpAtomFEnemyTargetedPanic.h"
 #include "System/AtomF/CmpAtomFEnemyVariant.h"
 #include "System/AtomF/CmpAtomFEnemyWalkToPlayer.h"
+#include "System/AtomF/CmpAtomFFacing.h"
 #include "System/AtomF/CmpDrawAtomFTelegraph.h"
 #include "System/AtomF/CmpDrawAtomFEnemyKnockbackPredictCapsule.h"
 #include "System/Entity/Components/CmpChildEntitys.h"
@@ -96,8 +97,11 @@ std::unique_ptr<Entity> CreateEnemyEntity(const EnemyVariantParameters &variant,
         Math::Vector4{variant.colorR, variant.colorG, variant.colorB, 1.0f});
     mesh->SetSubdivision(10);
     mesh->SetLightingEnabled(false);
-    AttachMeshModel(*mesh, ResolveEnemyModelName());
+    AttachMeshModel(*mesh, variant.modelName.empty() ? ResolveEnemyModelName()
+                                                     : variant.modelName);
   }
+
+  enemy->AddUpdCmp<CmpAtomFFacing>();
 
   AttachArenaContainmentForEnemy(*enemy);
   AttachEnemyHitSphere(*enemy);

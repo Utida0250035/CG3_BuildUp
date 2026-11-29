@@ -184,6 +184,7 @@ void ApplyEnemyPresentationFromJson(const nlohmann::json &enemyJson,
       }
       EnemyVariantParameters variant{};
       variant.name = v.value("name", variant.name);
+      variant.modelName = v.value("modelName", variant.modelName);
       variant.moveSpeedMultiplier =
           std::max(0.0f, v.value("moveSpeedMultiplier", 1.0f));
       variant.chargeIntervalSeconds = v.value("chargeIntervalSeconds", 0.0f);
@@ -221,6 +222,7 @@ void ApplyBossFromJson(const nlohmann::json &json, BossParameters &out) {
   }
   const auto &b = json.at("boss");
   out.maxHealth = std::max(1, b.value("maxHealth", out.maxHealth));
+  out.modelName = b.value("modelName", out.modelName);
   out.hitRadiusMeters = b.value("hitRadiusMeters", out.hitRadiusMeters);
   out.moveSpeedMetersPerSecond =
       b.value("moveSpeedMetersPerSecond", out.moveSpeedMetersPerSecond);
