@@ -781,7 +781,7 @@
 
 ### 自機エイムのカプセル当たり判定
 - [x] 自機がエイムを行っている最中にカプセルが伸びる（`CmpAtomFPlayerAimCapsule`・エイム入力中に伸長・非入力で縮む）
-- [x] カプセルの半径は半径b（`ResolvePlayerAimCapsuleRadiusMeters`・`CmpAtomFPlayerAimCapsuleHitSync`）
+- [x] カプセルの半径は半径b（`ResolvePlayerAimCapsuleRadiusMeters`・`CmpAtomFPlayerAimCapsule`。自機本体の当たり判定には含めない）
 - [x] 敵や壁に当たると衝突点が終端になる（`AtomFPlayerAimCapsuleRayClamp`・円形アリーナ壁・敵 `CmpHitSphere`）
 
 ### 敵
