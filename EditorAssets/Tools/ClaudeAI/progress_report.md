@@ -3173,3 +3173,17 @@ develop 上で雑魚 96 種・ボス（Hp128、行動は企画書どおり）・
 - 未実施: ビルド・実機確認（Linux 環境のため）。
 - 次の候補: Windows 環境で `buildDevelopment.cmd` によるビルド確認と難度・描画負荷の調整。
 - 備考: 指定の `.claude/ideas/game_atomF.md` は存在せず `EditorAssets/Tools/ClaudeAI/docs/ideas/game_atomF.md` を参照した。作業ブランチは `work/atomf-1129b`（develop から作成）。
+
+---
+
+## セッション 2026-11-29（atomF: 弾→runner 置き換えのロジックを Lua へ移行）
+
+`game-logic-via-script.md` に沿っていなかった前回実装（C++ の `CmpAtomFEnemyLaunched` にロジック）を、バインド追加＋Lua 実装へ書き直した。
+
+- 事前調査: Lua 基盤（`CmpScriptUpd`・`Entity:translate`・`Entities.spawn`）は既に動作。足りなかったのは atomF 雑魚の状態の読み取りと歩行抑制のみ。ドキュメント（roadmap の Script 節 `[-]`、`Scripts/README.md`「Phase 2 予定」）は実態に追いついていない。
+- C++（基盤のみ）: `CmpAtomFEnemyLaunchData`（データ保持。ロジックなし）、`AtomFLuaBinder`（`AtomF.getEnemyLaunch` / `setEnemyLocomotionLocked` / `isEnemyInterrupted`）、`EntityLuaBinder` に `LiveEntity` を公開、`CmpAtomFEnemyWalkToPlayer` の歩行ゲート（制御スクリプトが無効化されたら抑制を無視して固着を防ぐ）、`CreateEnemyEntity` に `EnemyLaunchSpec`。
+- Lua（ロジック）: `Project/Assets/Scripts/atomF/enemy_launched.lua`（飛行→停止→歩行ロック解除、爆散・吹き飛び・焦り中は進行停止）。スクリプトは `parameters.json` の `enemy.shotReplacement.scriptPath` で差し替え可能。型定義 `Scripts/_api/atomF.d.lua`。
+- 残課題: 既存の atomF の雑魚・ボスの挙動（C++ コンポーネント）は Lua 移行していない。移行方針は別途確認。
+- ビルド未実施・Lua 実行未確認・静的矛盾チェック済み（vcxproj 登録、宣言・実装・include の照合）。
+
+- 追記（同セッション）: roadmap の Script 節と `Project/Assets/Scripts/README.md` を実態に合わせて更新（ドキュメントのみ）。`CmpScriptUpd` によるランタイム読込・各バインダー・実利用を `[x]` にし、Draw／Behaviors 雛形の実行、ホットリロード、atomF 既存挙動の Lua 移行は `[-]`（保留）として明記。

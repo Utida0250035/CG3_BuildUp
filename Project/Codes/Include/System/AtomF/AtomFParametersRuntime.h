@@ -112,6 +112,8 @@ struct EnemyShotReplacementParameters {
   float flightSeconds = 1.0f;
   /// 直進を終えてから通常挙動へ移るまで停止する秒数。
   float stopSeconds = 0.3f;
+  /// 撃ち出された雑魚の進行を担う Lua スクリプト（Assets/Scripts 基準）。
+  std::string scriptPath = "atomF/enemy_launched.lua";
 };
 
 struct EnemyParameters {

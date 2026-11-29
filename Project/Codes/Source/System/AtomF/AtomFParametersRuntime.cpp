@@ -172,6 +172,8 @@ void ApplyEnemyPresentationFromJson(const nlohmann::json &enemyJson,
     out.shotReplacement.stopSeconds = std::max(
         0.0f,
         replacement.value("stopSeconds", out.shotReplacement.stopSeconds));
+    out.shotReplacement.scriptPath =
+        replacement.value("scriptPath", out.shotReplacement.scriptPath);
   }
 
   if (enemyJson.contains("variants") && enemyJson.at("variants").is_array()) {

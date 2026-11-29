@@ -667,6 +667,8 @@ void RegisterEntityType(sol::state &lua) {
 
 } // namespace
 
+Entity *LiveEntity(const LuaEntityHandle &handle) { return Live(handle); }
+
 LuaEntityHandle MakeEntityHandle(Entity *const entity,
                                  const bool mayBeUnadopted) {
   if (entity != nullptr && mayBeUnadopted) {

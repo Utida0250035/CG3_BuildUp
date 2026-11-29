@@ -10,7 +10,7 @@
 #include "System/AtomF/CmpAtomFEnemyKnockback.h"
 #include "System/AtomF/CmpAtomFEnemyKnockbackFx.h"
 #include "System/AtomF/CmpAtomFEnemyKnockbackPredictCapsule.h"
-#include "System/AtomF/CmpAtomFEnemyLaunched.h"
+#include "System/AtomF/CmpAtomFEnemyLaunchData.h"
 #include "System/AtomF/CmpAtomFEnemyPeriodicCharge.h"
 #include "System/AtomF/CmpAtomFEnemyShooter.h"
 #include "System/AtomF/CmpAtomFEnemySpawnIn.h"
@@ -22,6 +22,7 @@
 #include "System/Entity/Components/CmpChildEntitys.h"
 #include "System/Entity/Components/CmpMeshSphere.h"
 #include "System/Entity/Components/CmpParticleEmitter.h"
+#include "System/Entity/Components/CmpScriptUpd.h"
 #include "System/Entity/Entity.h"
 #include "System/Entity/EntityTagRegistry.h"
 
@@ -40,7 +41,7 @@ const EnemyVariantParameters *FindEnemyVariantByName(const std::string &name) {
 std::unique_ptr<Entity> CreateEnemyEntity(const EnemyVariantParameters &variant,
                                           const Math::Vector3 &groundPosition,
                                           const int serialNumber,
-                                          const bool withSpawnIn) {
+                                          const EnemyLaunchSpec *launch) {
   EntityTagRegistry &tags = EntityTagRegistry::Instance();
   tags.EnsureLoaded();
 
@@ -64,9 +65,23 @@ std::unique_ptr<Entity> CreateEnemyEntity(const EnemyVariantParameters &variant,
   enemy->AddDrawCmp<CmpDrawAtomFEnemyKnockbackPredictCapsule>();
   enemy->AddUpdCmp<CmpAtomFEnemyWalkToPlayer>();
   enemy->AddUpdCmp<CmpAtomFEnemyPeriodicCharge>();
-  enemy->AddUpdCmp<CmpAtomFEnemyLaunched>();
-  if (withSpawnIn) {
+  if (launch == nullptr) {
     enemy->AddUpdCmp<CmpAtomFEnemySpawnIn>();
+  } else {
+    // 撃ち出された雑魚: 出現演出なし。飛行・停止の進行は Lua が担う。
+    enemy->AddUpdCmp<CmpAtomFEnemyLaunchData>();
+    if (CmpAtomFEnemyLaunchData *data =
+            enemy->GetUpdCmp<CmpAtomFEnemyLaunchData>()) {
+      data->Set(launch->velocityXZ.x, launch->velocityXZ.z,
+                launch->flightSeconds, launch->stopSeconds);
+      data->SetLocomotionLocked(true);
+    }
+    if (!launch->scriptPath.empty()) {
+      enemy->AddUpdCmp<CmpScriptUpd>();
+      if (CmpScriptUpd *script = enemy->GetUpdCmp<CmpScriptUpd>()) {
+        script->SetScriptPath(launch->scriptPath);
+      }
+    }
   }
   enemy->AddDrawCmp<CmpDrawAtomFTelegraph>();
   if (variant.shotIntervalSeconds > 0.0f) {
