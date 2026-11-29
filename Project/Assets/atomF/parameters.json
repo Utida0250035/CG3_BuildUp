@@ -198,7 +198,7 @@
     "skillCooldownSeconds": 2.0,
     "enrageHealthRatio": 0.4,
     "enrageCooldownMultiplier": 0.6,
-    "reinforcementIntervalSeconds": 8.0,
+    "reinforcementIntervalSeconds": 16.0,
     "reinforcementCount": 2,
     "ring": { "bulletCount": 18, "telegraphSeconds": 1.0, "bulletSpeedMetersPerSecond": 2.0, "bulletRadiusMeters": 0.17 },
     "volley": { "shotCount": 6, "telegraphSeconds": 0.9, "intervalSeconds": 0.2, "bulletSpeedMetersPerSecond": 3.2 },

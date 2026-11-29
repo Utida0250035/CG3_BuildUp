@@ -3155,3 +3155,5 @@ develop 上で雑魚（全種 Hp1・耐久系なし）・ボス（Hp128）・演
 - ビルド未実施・静的矛盾チェック済み（vcxproj 登録、宣言・実装・include の照合）。Linux 環境のため実機確認は未実施。
 
 - 追記（同セッション）: ユーザー指示によりボス戦の増援上限 `kMaxAliveEnemies`（`CmpAtomFStageDirector.cpp`）を 9 → 64 に変更。用途: 射手が撃ち出す runner が雑魚数に数えられても増援が止まりにくくするため。ビルド未実施。
+
+- 追記（同セッション）: ユーザー指示によりボス戦の増援間隔 `boss.reinforcementIntervalSeconds`（`parameters.json`）を 8.0 → 16.0 秒に変更（2 倍）。用途: 増援上限 64 体化との釣り合いを JSON で調整するため。データのみの変更。
