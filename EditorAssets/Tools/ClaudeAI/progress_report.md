@@ -3134,3 +3134,22 @@ develop 上で雑魚（全種 Hp1・耐久系なし）・ボス（Hp128）・演
 - 未実施: ビルド・実機確認（Linux 環境のため）。
 - 次の候補: Windows 環境で `buildDevelopment.cmd` によるビルド確認と難度・描画負荷の調整 → その後にボス行動派生・新ムーブ追加。
 - 備考: 指定の `.claude/ideas/game_atomF.md` は存在せず `EditorAssets/Tools/ClaudeAI/docs/ideas/game_atomF.md` を参照した。作業ブランチは `claude/atomf-work-1128-sched`（develop から作成）。
+
+---
+
+## セッション 2026-11-29（atomF: 射手の弾を runner に置き換え）
+
+ユーザー指示: 敵が撃つ弾を runner に置き換え、撃たれてから 1 秒後に停止して runner 本来の挙動へ移る。
+
+- 実装: `enemy.shotReplacement`（`variantName` / `flightSeconds` / `stopSeconds`）を `parameters.json` に追加。`CmpAtomFEnemyShooter::Fire` が球弾の代わりに該当種を `CreateEnemyEntity(..., withSpawnIn=false)` で生成して撃ち出す。新規 `CmpAtomFEnemyLaunched` が「飛行（既定 1.0 秒）→ 停止（既定 0.3 秒）→ 通常挙動」を管理し、飛行・停止中は `CmpAtomFEnemyWalkToPlayer` を抑える。`variantName` を空にすれば従来の球弾に戻る。
+- 対象外: ボスの弾幕（`CmpAtomFBoss` 系）は変更していない。
+- 注意: 撃ち出された runner は雑魚として生存数（`CountAliveGrunts`）に数えられるため、ウェーブ進行・ボス戦増援の上限（9 体）に影響する。
+
+## 最終目標との査定（§6.7）
+- 判定: 矛盾なし・寄与なし（`ultimateGoal.md` の `・` 行は atomF 個別のゲーム内容を扱わない）。ユーザーの明示指示によりゲームコンテンツの調整として実施。
+
+## 推測した用途（§6.4）
+- 射手に撃たれた弾が「予測判定で止められ、爆発で処理できる敵」に変わることで、弾幕回避に加えて連鎖爆発の駆け引きを作る（ゲームプレイ）。
+- 置き換え種・飛行時間・停止時間は JSON で調整でき、デザイナーがバランス調整しやすい（制作ワークフロー）。
+
+- ビルド未実施・静的矛盾チェック済み（vcxproj 登録、宣言・実装・include の照合）。Linux 環境のため実機確認は未実施。

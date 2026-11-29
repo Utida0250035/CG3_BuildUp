@@ -77,6 +77,11 @@
       "shakeAmplitudeMeters": 0.1,
       "shakeAngularSpeed": 48.0
     },
+    "shotReplacement": {
+      "variantName": "runner",
+      "flightSeconds": 1.0,
+      "stopSeconds": 0.3
+    },
     "chainExplosion": {
       "shrinkDurationSeconds": 0.6
     },

@@ -161,6 +161,19 @@ void ApplyEnemyPresentationFromJson(const nlohmann::json &enemyJson,
         "shrinkDurationSeconds", out.chainExplosion.shrinkDurationSeconds);
   }
 
+  if (enemyJson.contains("shotReplacement") &&
+      enemyJson.at("shotReplacement").is_object()) {
+    const auto &replacement = enemyJson.at("shotReplacement");
+    out.shotReplacement.variantName =
+        replacement.value("variantName", out.shotReplacement.variantName);
+    out.shotReplacement.flightSeconds = std::max(
+        0.0f,
+        replacement.value("flightSeconds", out.shotReplacement.flightSeconds));
+    out.shotReplacement.stopSeconds = std::max(
+        0.0f,
+        replacement.value("stopSeconds", out.shotReplacement.stopSeconds));
+  }
+
   if (enemyJson.contains("variants") && enemyJson.at("variants").is_array()) {
     out.variants.clear();
     for (const auto &v : enemyJson.at("variants")) {
