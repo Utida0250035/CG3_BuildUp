@@ -3165,3 +3165,11 @@ develop 上で雑魚・ボス（Hp128）・演出・1 ステージが実装済�
 - 追記（同セッション）: ユーザー指示によりボス戦の増援上限 `kMaxAliveEnemies`（`CmpAtomFStageDirector.cpp`）を 9 → 64 に変更。用途: 射手が撃ち出す runner が雑魚数に数えられても増援が止まりにくくするため。ビルド未実施。
 
 - 追記（同セッション）: ユーザー指示によりボス戦の増援間隔 `boss.reinforcementIntervalSeconds`（`parameters.json`）を 8.0 → 16.0 秒に変更（2 倍）。用途: 増援上限 64 体化との釣り合いを JSON で調整するため。データのみの変更。
+
+## セッション 2026-11-29（atomF: 整合性点検のみ・スケジュール実行 その2）
+
+develop 上で雑魚 96 種・ボス（Hp128、行動は企画書どおり）・演出・1 ステージが実装済みであることを再確認。`parameters.json` は構文エラーなし。企画書の追記（雑魚・ボス仕様）に対する差分は見当たらず、データのみで追加できる範囲は消化済み。ビルド不可の環境で未コンパイル変更が蓄積するため、新規実装は見送った。
+
+- 未実施: ビルド・実機確認（Linux 環境のため）。
+- 次の候補: Windows 環境で `buildDevelopment.cmd` によるビルド確認と難度・描画負荷の調整。
+- 備考: 指定の `.claude/ideas/game_atomF.md` は存在せず `EditorAssets/Tools/ClaudeAI/docs/ideas/game_atomF.md` を参照した。作業ブランチは `work/atomf-1129b`（develop から作成）。
