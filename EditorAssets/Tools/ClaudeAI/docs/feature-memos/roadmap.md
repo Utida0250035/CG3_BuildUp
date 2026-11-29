@@ -1,6 +1,6 @@
 # 実装ロードマップ（箇条書き）
 
-正本。下書きは `roadmap_rough.md` から起こす（`2026-11-08` 取り込み済み、`2026-11-18` 再取り込み、`2026-11-22` atomF を取り込み）。
+正本。下書きは `roadmap_rough.md` から起こす（`2026-11-08` 取り込み済み、`2026-11-18` 再取り込み、`2026-11-22` atomF を取り込み、`2026-11-30` パーティクルのフィールドを取り込み）。
 
 **チェック規則:** `- [ ]` 未着手 / `- [~]` 進行中 / `- [x]` 完了 / `- [-]` 保留（`progress_report` に理由）
 
@@ -804,6 +804,11 @@
 ### 自機がダメージを受けたときの演出
 - [x] 赤いビネットが画面端に 0.75 秒出る（`PlayerDamageScreenVignette::RequestShow(durationSeconds)`・`CmpHealthHit` が `AtomF::ParametersRuntime` 読込時に `0.75s` を指定・`SceneBuildUp` で Reset/Update/Draw）
 - [x] 効果音が 1 回鳴る（`PlaySe::PreloadSeCandidates`・`AtomFPlayerHealthAttach` 事前読込・`AtomFParametersAccess::ResolvePlayerDamageSePlayCount`・`CmpHealthHit` で無敵時間付き 1 回再生）
+
+## パーティクル
+
+### フィールド
+- [ ] 風が吹いてパーティクルが流される表現をFieldの1つとして実装する
 
 ## GapScan（索引）
 
