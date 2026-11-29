@@ -1,5 +1,10 @@
 #pragma once
 
+// lua.h は sol のヘッダより先に読む。逆順だと forward.hpp と sol.hpp で
+// SOL_FILE_ID_SIZE_I_ の値が食い違い、C4005（警告はエラー扱い）でビルドが止まる
+extern "C" {
+#include <lua.h>
+}
 #include <sol/forward.hpp>
 
 namespace Atrum::Script {

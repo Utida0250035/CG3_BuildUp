@@ -371,8 +371,8 @@ float EaseOutBack(const float t) {
   return 1.0f + c3 * u * u * u + c1 * u * u;
 }
 
-Math::Vector4 Lerp(const Math::Vector4 &a, const Math::Vector4 &b,
-                   const float t) {
+Math::Vector4 LerpClamped(const Math::Vector4 &a, const Math::Vector4 &b,
+                          const float t) {
   return a + (b - a) * std::clamp(t, 0.0f, 1.0f);
 }
 
@@ -3120,7 +3120,7 @@ void CmpAtomFBoss::ApplyVisual(const float dt) {
 
   Math::Vector4 base{params_.colorR, params_.colorG, params_.colorB, 1.0f};
   if (enraged_) {
-    base = Lerp(base, Math::Vector4{1.0f, 0.15f, 0.2f, 1.0f}, 0.45f);
+    base = LerpClamped(base, Math::Vector4{1.0f, 0.15f, 0.2f, 1.0f}, 0.45f);
   }
 
   Math::Vector4 color = base;
@@ -3136,19 +3136,19 @@ void CmpAtomFBoss::ApplyVisual(const float dt) {
   }
   case State::Telegraph: {
     const float pulse = 0.5f + 0.5f * std::sin(stateElapsed_ * 16.0f);
-    color = Lerp(base, Math::Vector4{1.0f, 0.35f, 0.15f, 1.0f}, 0.3f + 0.4f * pulse);
+    color = LerpClamped(base, Math::Vector4{1.0f, 0.35f, 0.15f, 1.0f}, 0.3f + 0.4f * pulse);
     break;
   }
   case State::Recover: {
     const float pulse = 0.5f + 0.5f * std::sin(stateElapsed_ * 9.0f);
-    color = Lerp(base * 0.5f, Math::Vector4{0.9f, 0.9f, 1.0f, 1.0f}, 0.25f * pulse);
+    color = LerpClamped(base * 0.5f, Math::Vector4{0.9f, 0.9f, 1.0f, 1.0f}, 0.25f * pulse);
     color.w = 1.0f;
     break;
   }
   case State::Dying: {
     const float t = std::clamp(stateElapsed_ / std::max(0.5f, params_.deathSeconds), 0.0f, 1.0f);
     const float flicker = 0.5f + 0.5f * std::sin(stateElapsed_ * (14.0f + 30.0f * t));
-    color = Lerp(base, Math::Vector4{1.0f, 0.95f, 0.8f, 1.0f}, flicker);
+    color = LerpClamped(base, Math::Vector4{1.0f, 0.95f, 0.8f, 1.0f}, flicker);
     meshRadius = radius_ * (1.0f + 0.25f * t * t);
     break;
   }
@@ -3157,8 +3157,8 @@ void CmpAtomFBoss::ApplyVisual(const float dt) {
   }
 
   if (hitFlashSeconds_ > 0.0f) {
-    color = Lerp(color, Math::Vector4{1.0f, 1.0f, 1.0f, 1.0f},
-                 hitFlashSeconds_ / kBossHitFlashSeconds);
+    color = LerpClamped(color, Math::Vector4{1.0f, 1.0f, 1.0f, 1.0f},
+                        hitFlashSeconds_ / kBossHitFlashSeconds);
   }
   color.w = std::min(color.w, 1.0f);
   mesh->SetColor(color);
