@@ -5,6 +5,7 @@
 #include "System/AtomF/AtomFScenePlayerLocator.h"
 #include "System/AtomF/CmpAtomFEnemyChainExplosion.h"
 #include "System/AtomF/CmpAtomFEnemyKnockback.h"
+#include "System/AtomF/CmpAtomFEnemyLaunched.h"
 #include "System/AtomF/CmpAtomFEnemyPeriodicCharge.h"
 #include "System/AtomF/CmpAtomFEnemyShooter.h"
 #include "System/AtomF/CmpAtomFEnemySpawnIn.h"
@@ -67,6 +68,15 @@ void CmpAtomFEnemyWalkToPlayer::Update() {
     if (const CmpAtomFEnemyShooter *shooter =
             RefOwner().GetUpdCmp<CmpAtomFEnemyShooter>();
         shooter != nullptr && shooter->BlocksLocomotion()) {
+      return;
+    }
+  }
+
+  // 弾として撃ち出された直後（飛行中・停止中）は歩かない。
+  if (RefOwner().HasUpdCmp<CmpAtomFEnemyLaunched>()) {
+    if (const CmpAtomFEnemyLaunched *launched =
+            RefOwner().GetUpdCmp<CmpAtomFEnemyLaunched>();
+        launched != nullptr && launched->BlocksLocomotion()) {
       return;
     }
   }

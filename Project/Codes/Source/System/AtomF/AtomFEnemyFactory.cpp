@@ -10,6 +10,7 @@
 #include "System/AtomF/CmpAtomFEnemyKnockback.h"
 #include "System/AtomF/CmpAtomFEnemyKnockbackFx.h"
 #include "System/AtomF/CmpAtomFEnemyKnockbackPredictCapsule.h"
+#include "System/AtomF/CmpAtomFEnemyLaunched.h"
 #include "System/AtomF/CmpAtomFEnemyPeriodicCharge.h"
 #include "System/AtomF/CmpAtomFEnemyShooter.h"
 #include "System/AtomF/CmpAtomFEnemySpawnIn.h"
@@ -38,7 +39,8 @@ const EnemyVariantParameters *FindEnemyVariantByName(const std::string &name) {
 
 std::unique_ptr<Entity> CreateEnemyEntity(const EnemyVariantParameters &variant,
                                           const Math::Vector3 &groundPosition,
-                                          const int serialNumber) {
+                                          const int serialNumber,
+                                          const bool withSpawnIn) {
   EntityTagRegistry &tags = EntityTagRegistry::Instance();
   tags.EnsureLoaded();
 
@@ -62,7 +64,10 @@ std::unique_ptr<Entity> CreateEnemyEntity(const EnemyVariantParameters &variant,
   enemy->AddDrawCmp<CmpDrawAtomFEnemyKnockbackPredictCapsule>();
   enemy->AddUpdCmp<CmpAtomFEnemyWalkToPlayer>();
   enemy->AddUpdCmp<CmpAtomFEnemyPeriodicCharge>();
-  enemy->AddUpdCmp<CmpAtomFEnemySpawnIn>();
+  enemy->AddUpdCmp<CmpAtomFEnemyLaunched>();
+  if (withSpawnIn) {
+    enemy->AddUpdCmp<CmpAtomFEnemySpawnIn>();
+  }
   enemy->AddDrawCmp<CmpDrawAtomFTelegraph>();
   if (variant.shotIntervalSeconds > 0.0f) {
     enemy->AddUpdCmp<CmpAtomFEnemyShooter>();

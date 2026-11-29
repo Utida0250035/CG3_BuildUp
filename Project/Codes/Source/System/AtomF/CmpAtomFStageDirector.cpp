@@ -26,7 +26,7 @@ constexpr float kSpawnSettleSeconds = 1.0f;
 /// 出現位置は自機からこの距離以上離す。
 constexpr float kMinSpawnDistanceFromPlayer = 4.0f;
 /// 場に居てよい雑魚の上限（ボス戦の増援で溢れさせない）。
-constexpr int kMaxAliveEnemies = 9;
+constexpr int kMaxAliveEnemies = 64;
 
 float Rand01() {
   static uint32_t state = 0x9E3779B9u;

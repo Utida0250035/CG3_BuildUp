@@ -104,6 +104,16 @@ struct EnemyVariantParameters {
   float shotRadiusMeters = 0.14f;
 };
 
+/// 射手型の雑魚が撃つ「弾」を、別種の雑魚そのものに置き換える設定。
+struct EnemyShotReplacementParameters {
+  /// 空なら従来の球弾。種類名があれば、その種類の雑魚を弾として撃ち出す。
+  std::string variantName;
+  /// 撃ち出されてから直進を続ける秒数。
+  float flightSeconds = 1.0f;
+  /// 直進を終えてから通常挙動へ移るまで停止する秒数。
+  float stopSeconds = 0.3f;
+};
+
 struct EnemyParameters {
   float hitRadiusMeters = 0.25f;
   float moveSpeedMetersPerSecond = 0.3f;
@@ -113,6 +123,7 @@ struct EnemyParameters {
   EnemyPanicParameters panic{};
   EnemyPeriodicChargeTimingParameters periodicCharge{};
   EnemyChainExplosionParameters chainExplosion{};
+  EnemyShotReplacementParameters shotReplacement{};
   /// 空なら従来の単一種（walker）のみ。スポーンは index % size で割り当てる。
   std::vector<EnemyVariantParameters> variants;
   /// 表示モデル名（Assets/Objects/<名前>/<名前>.obj）。空なら球。

@@ -530,6 +530,7 @@ xcopy /E /I /Y "$(ProjectDir)..\EditorAssets" "$(TargetDir)..\EditorAssets\"</Co
     <ClCompile Include="Codes\Source\System\AtomF\AtomFPlayerBulletHitAttach.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFEnemyHitAttach.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFMeshModelAttach.cpp" />
+    <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFEnemyLaunched.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFEnemyKnockback.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFEnemyKnockbackFx.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFBossHealthBarDraw.cpp" />
@@ -1533,6 +1534,7 @@ xcopy /E /I /Y "$(ProjectDir)..\EditorAssets" "$(TargetDir)..\EditorAssets\"</Co
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFBoss.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFBossShockwave.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemyProjectile.h" />
+    <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemyLaunched.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemyShooter.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFEnemySpawnIn.h" />
     <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFStageDirector.h" />
