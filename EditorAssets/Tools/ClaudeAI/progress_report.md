@@ -3187,3 +3187,13 @@ develop 上で雑魚 96 種・ボス（Hp128、行動は企画書どおり）・
 - ビルド未実施・Lua 実行未確認・静的矛盾チェック済み（vcxproj 登録、宣言・実装・include の照合）。
 
 - 追記（同セッション）: roadmap の Script 節と `Project/Assets/Scripts/README.md` を実態に合わせて更新（ドキュメントのみ）。`CmpScriptUpd` によるランタイム読込・各バインダー・実利用を `[x]` にし、Draw／Behaviors 雛形の実行、ホットリロード、atomF 既存挙動の Lua 移行は `[-]`（保留）として明記。
+
+---
+
+## セッション 2026-11-29（atomF: 整合性点検のみ・スケジュール実行 その3）
+
+develop 起点で再点検。雑魚 96 種（`enemy.variants`）、ボス Hp128・増援 16 秒間隔・1 ステージが企画書どおり実装済みで、新たな差分は無し。データのみで追加できる範囲は消化済みで、以降は C++/Lua 拡張が必要。ビルド不可の環境（Linux）で未コンパイル変更を増やさないため、新規実装は見送った。
+
+- 未実施: ビルド・実機確認（Linux 環境のため）。
+- 次の候補: Windows 環境で `buildDevelopment.cmd` によるビルド確認と難度・描画負荷の調整。
+- 備考: 作業ブランチは `work/atomf-1129c`（develop から作成）。企画書は `EditorAssets/Tools/ClaudeAI/docs/ideas/game_atomF.md`（指定の `.claude/ideas/` 配下には存在しない）。
