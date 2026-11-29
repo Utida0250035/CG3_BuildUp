@@ -9,7 +9,7 @@
 | ルール | 内容 |
 |--------|------|
 | `.claude/rules/japanese-language.md` | ユーザーとの会話は日本語で行う |
-| `.claude/rules/ultimate-goal.md` | 着手前に最終目標との矛盾・有効性を査定 |
+| `.claude/rules/ultimate-goal.md` | 着手前に最終目標との矛盾・寄与を査定（寄与なしは悪影響が大きい場合のみ弾く） |
 | `.claude/rules/game-dev-purpose.md` | ゲーム開発での用途を考慮 |
 | `.claude/rules/game-logic-via-script.md` | ゲームロジックは Lua、C++ は基盤 |
 | `.claude/rules/semi-autonomous-agent.md` | 半自律モード（停止条件・報告・ビルド） |
