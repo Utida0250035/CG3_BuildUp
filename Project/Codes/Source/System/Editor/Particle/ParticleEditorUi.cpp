@@ -22,6 +22,7 @@ using Visual::Particle::KillFieldParam;
 using Visual::Particle::KillFieldShape;
 using Visual::Particle::MovementMode;
 using Visual::Particle::RenderMode;
+using Visual::Particle::WindFieldParam;
 
 template <typename EnumT>
 bool DrawEnumCombo(const char *label, EnumT &value,
