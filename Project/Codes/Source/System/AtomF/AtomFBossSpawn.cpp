@@ -7,6 +7,7 @@
 #include "System/AtomF/AtomFParametersAccess.h"
 #include "System/AtomF/AtomFSceneEntityAdoptQueue.h"
 #include "System/AtomF/CmpAtomFBoss.h"
+#include "System/AtomF/CmpAtomFFacing.h"
 #include "System/AtomF/CmpDrawAtomFTelegraph.h"
 #include "System/Entity/Components/CmpHitSphere.h"
 #include "System/Entity/Components/CmpMeshSphere.h"
@@ -42,8 +43,10 @@ void SpawnBoss(const Math::Vector3 &groundPosition) {
     mesh->SetColor(Math::Vector4{params.colorR, params.colorG, params.colorB, 1.0f});
     mesh->SetSubdivision(16);
     mesh->SetLightingEnabled(false);
-    AttachMeshModel(*mesh, ResolveEnemyModelName());
+    AttachMeshModel(*mesh, params.modelName.empty() ? ResolveEnemyModelName()
+                                                    : params.modelName);
   }
+  boss->AddUpdCmp<CmpAtomFFacing>();
   boss->AddDrawCmp<CmpDrawAtomFTelegraph>();
 
   boss->AddUpdCmp<CmpHitSphere>();

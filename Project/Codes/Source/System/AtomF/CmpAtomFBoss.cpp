@@ -448,6 +448,23 @@ Math::Vector3 CmpAtomFBoss::DirectionToPlayerXZ() const {
   return toPlayer * (1.0f / std::sqrt(lengthSq));
 }
 
+bool CmpAtomFBoss::TryGetFacingDirectionXZ(
+    Math::Vector3 &outDirection) const {
+  if (state_ == State::Recover || state_ == State::Dying) {
+    return false;
+  }
+  if (state_ == State::Leap) {
+    outDirection = slamTarget_ - leapStart_;
+    return true;
+  }
+  const bool dashAiming =
+      state_ == State::Telegraph &&
+      (skill_ == Skill::Dash || skill_ == Skill::Rampage);
+  outDirection = (state_ == State::Dash || dashAiming) ? lockedDirection_
+                                                       : DirectionToPlayerXZ();
+  return true;
+}
+
 void CmpAtomFBoss::MoveToward(const Math::Vector3 &targetXZ, const float speed,
                               const float dt) {
   Math::Vector3 &translate = RefOwner().RefTransform().translate;
@@ -3120,7 +3137,7 @@ void CmpAtomFBoss::ApplyVisual(const float dt) {
 
   Math::Vector4 base{params_.colorR, params_.colorG, params_.colorB, 1.0f};
   if (enraged_) {
-    base = LerpClamped(base, Math::Vector4{1.0f, 0.15f, 0.2f, 1.0f}, 0.45f);
+    base = LerpClamped(base, Math::Vector4{1.0f, 0.16f, 0.01f, 1.0f}, 0.8f);
   }
 
   Math::Vector4 color = base;
@@ -3136,7 +3153,7 @@ void CmpAtomFBoss::ApplyVisual(const float dt) {
   }
   case State::Telegraph: {
     const float pulse = 0.5f + 0.5f * std::sin(stateElapsed_ * 16.0f);
-    color = LerpClamped(base, Math::Vector4{1.0f, 0.35f, 0.15f, 1.0f}, 0.3f + 0.4f * pulse);
+    color = LerpClamped(base, Math::Vector4{1.0f, 0.5f, 0.35f, 1.0f}, 0.15f + 0.55f * pulse);
     break;
   }
   case State::Recover: {

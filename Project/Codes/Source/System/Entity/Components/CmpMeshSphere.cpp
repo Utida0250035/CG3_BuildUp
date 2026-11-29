@@ -76,7 +76,7 @@ void CmpMeshSphere::Draw() {
     engine->DrawModel(
         model_.get(),
         Math::Matrix4x4::Scale({drawRadius, drawRadius, drawRadius}) *
-            worldMatrix,
+            Math::Matrix4x4::RotateY(modelYaw_) * worldMatrix,
         isLightingEnabled_, drawColor);
   }
   engine->SetBlendModeForFrame(BlendMode::NONE);

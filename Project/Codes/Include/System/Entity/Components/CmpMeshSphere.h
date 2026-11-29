@@ -17,6 +17,7 @@ private:
   Math::Vector4 colorVec_ = Math::Vector4::White();
   Math::Vector3 drawOffset_{};
   float radius_ = 1.0f;
+  float modelYaw_ = 0.0f;
   uint32_t subdivision_ = 8;
   bool isLightingEnabled_ = true;
 
@@ -34,6 +35,9 @@ public:
   void SetDrawOffset(const Math::Vector3 &offset) { drawOffset_ = offset; }
   const Math::Vector3 &GetDrawOffset() const { return drawOffset_; }
   void SetRadius(const float radius) { radius_ = radius; }
+  /// モデル表示だけを Y 軸まわりに回す（ラジアン。Matrix4x4::RotateY の向き）。
+  /// エンティティの Transform と当たり判定は変えない。
+  void SetModelYaw(const float radians) { modelYaw_ = radians; }
   void SetSubdivision(const uint32_t subdivision) {
     subdivision_ = subdivision;
   }

@@ -100,6 +100,8 @@ public:
   }
   bool IsDying() const { return state_ == State::Dying; }
   bool IsEnraged() const { return enraged_; }
+  /// 見た目を向ける方向（XZ）。硬直中と撃破中は false（直前の向きを保つ）。
+  bool TryGetFacingDirectionXZ(Math::Vector3 &outDirection) const;
 
   /// ダメージを与える。受け付けたら true。hitPosition は被弾演出の位置。
   bool ApplyDamage(int baseAmount, const Math::Vector3 &hitPosition);

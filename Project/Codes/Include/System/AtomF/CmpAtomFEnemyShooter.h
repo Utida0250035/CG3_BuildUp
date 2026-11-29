@@ -18,6 +18,8 @@ public:
   void Update() override;
 
   bool BlocksLocomotion() const { return phase_ == Phase::Telegraph; }
+  /// 予備動作中の狙い（XZ・単位ベクトル）。BlocksLocomotion() の間だけ意味を持つ。
+  const Math::Vector3 &AimDirectionXZ() const { return lockedDirection_; }
 
 private:
   void ResetToWaiting();

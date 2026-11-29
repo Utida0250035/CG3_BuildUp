@@ -1405,6 +1405,9 @@
     <ClCompile Include="Codes\Source\System\Scripting\AtomFLuaBinder.cpp">
       <Filter>Codes\Source\System\Scripting</Filter>
     </ClCompile>
+    <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFFacing.cpp">
+      <Filter>Codes\Source\System\AtomF</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Codes\Include\Audio\Audio.h">
@@ -2846,6 +2849,9 @@
     </ClInclude>
     <ClInclude Include="Codes\Include\System\Scripting\AtomFLuaBinder.h">
       <Filter>Codes\Include\System\Scripting</Filter>
+    </ClInclude>
+    <ClInclude Include="Codes\Include\System\AtomF\CmpAtomFFacing.h">
+      <Filter>Codes\Include\System\AtomF</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
