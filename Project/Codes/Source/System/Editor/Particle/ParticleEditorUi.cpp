@@ -261,6 +261,17 @@ bool DrawLayerParam(Param &param) {
     changed |= ImGui::DragFloat("damping", &param.damping, 0.05f, 0.0f, 100.0f);
   }
 
+  if (ImGui::CollapsingHeader("風フィールド")) {
+    WindFieldParam &wind = param.windFieldParam;
+    changed |= ImGui::Checkbox("風を使う", &wind.isUse);
+    changed |= DrawVector3("風速(ワールド)", wind.velocity, 0.05f);
+    changed |= ImGui::DragFloat("追従の速さ", &wind.response, 0.05f, 0.0f, 50.0f);
+    changed |=
+        ImGui::DragFloat("突風の振幅", &wind.gustAmplitude, 0.01f, 0.0f, 1.0f);
+    changed |= ImGui::DragFloat("突風の周波数[Hz]", &wind.gustFrequency, 0.01f,
+                                0.0f, 20.0f);
+  }
+
   if (ImGui::CollapsingHeader("キルフィールド")) {
     changed |= DrawKillFieldParam(param.killFieldParam);
   }

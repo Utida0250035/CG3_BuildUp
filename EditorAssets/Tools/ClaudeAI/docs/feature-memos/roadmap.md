@@ -808,7 +808,7 @@
 ## パーティクル
 
 ### フィールド
-- [ ] 風が吹いてパーティクルが流される表現をFieldの1つとして実装する
+- [x] 風が吹いてパーティクルが流される表現をFieldの1つとして実装する（`WindFieldParam`・`ParticleParam.h`/`.cpp` の JSON 入出力・`ParticleEmitter.cpp` の `ApplyWindField`・パーティクルエディタ「風フィールド」）
 
 ## GapScan（索引）
 

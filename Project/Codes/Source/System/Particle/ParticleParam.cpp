@@ -87,6 +87,25 @@ void AssignEnumIfPresent(const nlohmann::json &j, const char *key, EnumT &out) {
 	}
 
 
+	void to_json(nlohmann::json& j, const WindFieldParam& windFieldParam) {
+		j = nlohmann::json{
+			{ "isUse", windFieldParam.isUse },
+			{ "velocity", windFieldParam.velocity },
+			{ "response", windFieldParam.response },
+			{ "gustAmplitude", windFieldParam.gustAmplitude },
+			{ "gustFrequency", windFieldParam.gustFrequency } };
+	}
+
+	void from_json(const nlohmann::json& j, WindFieldParam& windFieldParam) {
+		windFieldParam.isUse = j.value("isUse", windFieldParam.isUse);
+		windFieldParam.velocity = j.value("velocity", windFieldParam.velocity);
+		windFieldParam.response = j.value("response", windFieldParam.response);
+		windFieldParam.gustAmplitude =
+			j.value("gustAmplitude", windFieldParam.gustAmplitude);
+		windFieldParam.gustFrequency =
+			j.value("gustFrequency", windFieldParam.gustFrequency);
+	}
+
 	void to_json(nlohmann::json& j, const EmitCircle& emitCircle) {
 		j = nlohmann::json{ { "center", emitCircle.center },
 						   { "radius", emitCircle.radius } };
@@ -122,6 +141,7 @@ void AssignEnumIfPresent(const nlohmann::json &j, const char *key, EnumT &out) {
 			{ "startColor", param.startColor },
 			{ "endColor", param.endColor },
 			{ "killFieldParam", param.killFieldParam },
+			{ "windFieldParam", param.windFieldParam },
 			{ "maxCount", param.maxCount },
 			{ "renderMode", param.renderMode },
 			{ "textureFilePath", param.textureFilePath },
@@ -157,6 +177,7 @@ void AssignEnumIfPresent(const nlohmann::json &j, const char *key, EnumT &out) {
 		param.startColor = j.value("startColor", param.startColor);
 		param.endColor = j.value("endColor", param.endColor);
 		param.killFieldParam = j.value("killFieldParam", param.killFieldParam);
+		param.windFieldParam = j.value("windFieldParam", param.windFieldParam);
 		param.maxCount = ReadJsonSize(j, "maxCount", param.maxCount);
 		AssignEnumIfPresent(j, "renderMode", param.renderMode);
 		param.textureFilePath = j.value("textureFilePath", param.textureFilePath);

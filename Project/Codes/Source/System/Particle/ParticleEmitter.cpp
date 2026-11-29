@@ -87,6 +87,26 @@ namespace {
 		velocity *= factor;
 	}
 
+	// 風フィールド: 粒子速度を（突風で揺らいだ）風速へ指数的に近づける
+	// 風速はワールド座標。LOCAL 空間の粒子には呼び出し側で変換した風速を渡す
+	void ApplyWindField(MH::Vector3 &velocity, const WindFieldParam &wind,
+	                    const MH::Vector3 &windVelocity, float elapsedSeconds,
+	                    float particlePhase, float deltaTime) {
+		if (!wind.isUse || wind.response <= 0.0f || deltaTime <= 0.0f) {
+			return;
+		}
+		float gust = 1.0f;
+		if (wind.gustAmplitude > 0.0f) {
+			const float twoPi = 2.0f * std::numbers::pi_v<float>;
+			gust += wind.gustAmplitude *
+			        std::sin(twoPi * wind.gustFrequency * elapsedSeconds +
+			                 particlePhase);
+		}
+		const MH::Vector3 target = windVelocity * gust;
+		const float t = 1.0f - std::exp(-wind.response * deltaTime);
+		velocity += (target - velocity) * t;
+	}
+
 	// 行列の回転・スケール成分だけで方向ベクトルを変換する（平行移動は無視）
 	MH::Vector3 TransformDirection(const MH::Matrix4x4 &matrix,
 	                               const MH::Vector3 &v) {
@@ -283,6 +303,19 @@ namespace {
 
 				p.velocity += p.acceleration * deltaTime;
 				ApplyFluidDamping(p.velocity, layer.param.damping, deltaTime);
+				if (layer.param.windFieldParam.isUse) {
+					M::Vector3 windVelocity = layer.param.windFieldParam.velocity;
+					if (layer.param.simulationSpaceFromEmitter ==
+					    SimulationSpace::LOCAL) {
+						windVelocity =
+						    TransformDirection(emitterWorldInverse, windVelocity);
+					}
+					// 粒子ごとに位相をずらし、突風が一斉に揃わないようにする
+					const float phase = p.lifeDuration * 7.31f;
+					ApplyWindField(p.velocity, layer.param.windFieldParam,
+					               windVelocity, layer.elapsedSeconds,
+					               phase, deltaTime);
+				}
 				p.position += p.velocity * deltaTime;
 
 				p.currentScale = Math::Lerp(p.startScale, p.endScale,

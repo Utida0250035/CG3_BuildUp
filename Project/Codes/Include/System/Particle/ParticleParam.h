@@ -43,6 +43,22 @@ struct KillFieldParam {
 void to_json(nlohmann::json &j, const KillFieldParam &killFieldParam);
 void from_json(const nlohmann::json &j, KillFieldParam &killFieldParam);
 
+/// 風フィールド: 粒子を風の速度へ近づけて流す（ワールド座標の風）
+struct WindFieldParam {
+  bool isUse = false;
+  /// 風の向きと強さ（ワールド座標の速度[m/s]）
+  Math::Vector3 velocity{1.0f, 0.0f, 0.0f};
+  /// 粒子が風速へ追従する速さ（1/s。大きいほど素早く流される）
+  float response = 1.5f;
+  /// 突風: 風速に掛かる揺らぎの振幅（0〜1 の割合。0 で一定の風）
+  float gustAmplitude = 0.0f;
+  /// 突風の周波数[Hz]
+  float gustFrequency = 0.5f;
+};
+
+void to_json(nlohmann::json &j, const WindFieldParam &windFieldParam);
+void from_json(const nlohmann::json &j, WindFieldParam &windFieldParam);
+
 struct EmitCircle {
   Math::Vector3 center{};
   float radius = 0.0f;
@@ -104,6 +120,9 @@ struct Param {
 
   // キルフィールド設定
   KillFieldParam killFieldParam{};
+
+  // 風フィールド設定
+  WindFieldParam windFieldParam{};
 
   // プールの最大粒子数
   size_t maxCount = 32;
