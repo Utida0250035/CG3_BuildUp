@@ -91,6 +91,7 @@ public:
     return nullptr;
   }
 
+  /// 持っていなければ nullptr（有無の確認にも使うため assert しない）
   template <typename T> T *GetUpdCmp() {
     for (const auto &component : updComponents_) {
       if (auto p = dynamic_cast<T *>(component.get())) {
@@ -98,19 +99,16 @@ public:
       }
     }
 
-    assert(false && "UpdCmp not found, can't get");
-
     return nullptr;
   }
 
+  /// 持っていなければ nullptr
   template <typename T> const T *GetUpdCmp() const {
     for (const auto &component : updComponents_) {
       if (auto p = dynamic_cast<const T *>(component.get())) {
         return p;
       }
     }
-
-    assert(false && "UpdCmp not found, can't get");
 
     return nullptr;
   }
@@ -149,14 +147,13 @@ public:
     return nullptr;
   }
 
+  /// 持っていなければ nullptr
   template <typename T> T *GetDrawCmp() {
     for (const auto &component : drawComponents_) {
       if (auto p = dynamic_cast<T *>(component.get())) {
         return p;
       }
     }
-
-    assert(false && "DrawCmp not found, can't get");
 
     return nullptr;
   }
