@@ -161,6 +161,13 @@ void ApplyEnemyPresentationFromJson(const nlohmann::json &enemyJson,
         "shrinkDurationSeconds", out.chainExplosion.shrinkDurationSeconds);
   }
 
+  if (enemyJson.contains("behavior") && enemyJson.at("behavior").is_object()) {
+    const auto &behavior = enemyJson.at("behavior");
+    out.behavior.mode = behavior.value("mode", out.behavior.mode);
+    out.behavior.scriptPath =
+        behavior.value("scriptPath", out.behavior.scriptPath);
+  }
+
   if (enemyJson.contains("shotReplacement") &&
       enemyJson.at("shotReplacement").is_object()) {
     const auto &replacement = enemyJson.at("shotReplacement");

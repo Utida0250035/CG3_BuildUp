@@ -3181,3 +3181,15 @@ develop 上で雑魚（全種 Hp1・耐久系なし）・ボス（Hp128）・演
 - フェーズ1（今回）: `AtomFLuaBinder` に次を追加（既存挙動は変更なし）。`getEnemyVariant` / `getEnemyVariantByName` / `getEnemyParams`（パラメータ読み取り）、`getPlayer` / `getEnemyStatus`（参照・状態）、`setDrawOffset` / `clearTelegraph` / `addTelegraphLine` / `addTelegraphRing`（メッシュ震え・予告）、`spawnProjectile` / `spawnEnemy`（生成）、`playEffect` / `playSe`（演出）。型定義 `Scripts/_api/atomF.d.lua`、README を更新。
 - 未確認: ビルド（sol2 のテンプレート・戻り値型）、Lua からの呼び出し。ボス用のバインド（ボス Hp・ダメージ窓口・ボスパラメータ・カメラシェイク）はフェーズ4で追加する。
 - ビルド未実施・静的矛盾チェック済み（宣言・include・名前空間の照合）。
+
+---
+
+## セッション 2026-11-29（atomF: ゲームロジックの Lua 移行・フェーズ2 雑魚の挙動）
+
+雑魚の歩行・突進・射撃を Lua（`Project/Assets/Scripts/atomF/enemy_behavior.lua`）へ移行した。
+
+- 切り替え: `parameters.json` の `enemy.behavior.mode`（`"lua"`／`"cpp"`）。`"lua"` のときファクトリは `CmpAtomFEnemyWalkToPlayer` / `PeriodicCharge` / `Shooter` を付けず、`CmpScriptUpd` に挙動スクリプトを設定する。`"cpp"` に戻せば従来どおり。現在の既定は `"lua"`。
+- Lua 版の内容: C++ と同じ数式で、歩行（後退・間合い保持・周回・蛇行）、突進（震え→突進）、射撃（予備動作の震えと照準線→発射。弾の runner 置き換え対応）。出現中・爆散中・吹き飛び中・焦り中の抑制は `AtomF.getEnemyStatus` で判定。撃ち出された雑魚の進行は `enemy_launched.lua` の `step` を `require` して共用（`CmpScriptUpd` は 1 つだけなので、Lua 版では挙動スクリプトが担う）。
+- 確認: Lua 構文チェック（lupa）と、モック環境でのシミュレーションで、walker／runner／weaver／orbiter／kiter／charger／shooter の移動量・射撃タイミング・撃ち出された runner の飛行→停止→歩行が C++ 版の数式と一致することを確認。
+- 未確認（Windows で要確認）: ビルド、実機での見た目・手触りの一致、フレーム負荷（雑魚が最大 64 体で毎フレーム Lua が動く。バインドは `LiveEntity` がシーンを走査するため、重ければ最適化する）。Lua 版でスクリプトがエラーになると、その雑魚は動かなくなる（歩行用の C++ が付かないため）。問題があれば `mode` を `"cpp"` にする。
+- 残り: フェーズ3（ステージ進行役）、フェーズ4（ボス）。

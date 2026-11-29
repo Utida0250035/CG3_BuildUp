@@ -63,8 +63,14 @@ std::unique_ptr<Entity> CreateEnemyEntity(const EnemyVariantParameters &variant,
   enemy->AddUpdCmp<CmpAtomFEnemyTargetedPanic>();
   enemy->AddUpdCmp<CmpAtomFEnemyKnockbackPredictCapsule>();
   enemy->AddDrawCmp<CmpDrawAtomFEnemyKnockbackPredictCapsule>();
-  enemy->AddUpdCmp<CmpAtomFEnemyWalkToPlayer>();
-  enemy->AddUpdCmp<CmpAtomFEnemyPeriodicCharge>();
+  // 挙動（歩行・突進・射撃）は parameters.json の enemy.behavior.mode で C++ / Lua を切り替える。
+  const EnemyBehaviorParameters &behavior =
+      ParametersRuntime::Instance().Enemy().behavior;
+  const bool luaBehavior = behavior.IsLua();
+  if (!luaBehavior) {
+    enemy->AddUpdCmp<CmpAtomFEnemyWalkToPlayer>();
+    enemy->AddUpdCmp<CmpAtomFEnemyPeriodicCharge>();
+  }
   if (launch == nullptr) {
     enemy->AddUpdCmp<CmpAtomFEnemySpawnIn>();
   } else {
@@ -76,7 +82,8 @@ std::unique_ptr<Entity> CreateEnemyEntity(const EnemyVariantParameters &variant,
                 launch->flightSeconds, launch->stopSeconds);
       data->SetLocomotionLocked(true);
     }
-    if (!launch->scriptPath.empty()) {
+    // Lua 版の挙動では、撃ち出しの進行も挙動スクリプトが担う（CmpScriptUpd は 1 つだけ）。
+    if (!luaBehavior && !launch->scriptPath.empty()) {
       enemy->AddUpdCmp<CmpScriptUpd>();
       if (CmpScriptUpd *script = enemy->GetUpdCmp<CmpScriptUpd>()) {
         script->SetScriptPath(launch->scriptPath);
@@ -84,7 +91,12 @@ std::unique_ptr<Entity> CreateEnemyEntity(const EnemyVariantParameters &variant,
     }
   }
   enemy->AddDrawCmp<CmpDrawAtomFTelegraph>();
-  if (variant.shotIntervalSeconds > 0.0f) {
+  if (luaBehavior) {
+    enemy->AddUpdCmp<CmpScriptUpd>();
+    if (CmpScriptUpd *script = enemy->GetUpdCmp<CmpScriptUpd>()) {
+      script->SetScriptPath(behavior.scriptPath);
+    }
+  } else if (variant.shotIntervalSeconds > 0.0f) {
     enemy->AddUpdCmp<CmpAtomFEnemyShooter>();
   }
 

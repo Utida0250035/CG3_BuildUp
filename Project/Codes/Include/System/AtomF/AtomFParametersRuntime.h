@@ -116,6 +116,17 @@ struct EnemyShotReplacementParameters {
   std::string scriptPath = "atomF/enemy_launched.lua";
 };
 
+/// 雑魚の挙動（歩行・突進・射撃）を C++ と Lua のどちらで動かすか。
+struct EnemyBehaviorParameters {
+  /// "cpp": C++ コンポーネント（CmpAtomFEnemyWalkToPlayer / PeriodicCharge / Shooter）。
+  /// "lua": scriptPath の Lua スクリプト。
+  std::string mode = "cpp";
+  /// mode が "lua" のときに CmpScriptUpd へ設定する挙動スクリプト（Assets/Scripts 基準）。
+  std::string scriptPath = "atomF/enemy_behavior.lua";
+
+  bool IsLua() const { return mode == "lua" && !scriptPath.empty(); }
+};
+
 struct EnemyParameters {
   float hitRadiusMeters = 0.25f;
   float moveSpeedMetersPerSecond = 0.3f;
@@ -126,6 +137,7 @@ struct EnemyParameters {
   EnemyPeriodicChargeTimingParameters periodicCharge{};
   EnemyChainExplosionParameters chainExplosion{};
   EnemyShotReplacementParameters shotReplacement{};
+  EnemyBehaviorParameters behavior{};
   /// 空なら従来の単一種（walker）のみ。スポーンは index % size で割り当てる。
   std::vector<EnemyVariantParameters> variants;
   /// 表示モデル名（Assets/Objects/<名前>/<名前>.obj）。空なら球。

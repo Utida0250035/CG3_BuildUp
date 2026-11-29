@@ -704,7 +704,9 @@
 - [x] atomF 用バインド（`AtomFLuaBinder`: 撃ち出された雑魚の制御。型定義 `Scripts/_api/atomF.d.lua`）
 - [x] 実利用: atomF のタイトル／リザルト／ゲーム進行（`Scripts/atomF/*.lua`）、弾として撃ち出された雑魚の進行（`enemy_launched.lua`）
 - [-] 描画コンポーネント（Draw）・ビヘイビア（Behaviors）の雛形をランタイムで実行する（雛形生成のみで読込は未対応）
-- [-] atomF の雑魚・ボスの挙動は C++ コンポーネントのまま。Lua への移行は方針確認後（`game-logic-via-script.md`）
+- [x] atomF の雑魚の挙動（歩行・突進・射撃）を Lua 化（`Scripts/atomF/enemy_behavior.lua`・`parameters.json` の `enemy.behavior.mode` で `"cpp"`／`"lua"` を切替）。Windows での動作確認待ち
+- [-] atomF のステージ進行役（`CmpAtomFStageDirector`）の Lua 化（フェーズ3）
+- [-] atomF のボス（`CmpAtomFBoss`・44 種の行動）の Lua 化（フェーズ4。ボス用バインドの追加が前提）
 
 ### Luaを用いて実行中に動的にコード追加／変更／削除
 - [-] 実行中のスクリプト再読込（ホットリロード）は未実装。ホストはエンティティ×スクリプト単位でモジュールをキャッシュし、`Entities.spawn` による生成は可能。見送り

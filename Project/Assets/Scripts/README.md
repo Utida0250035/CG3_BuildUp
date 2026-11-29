@@ -24,7 +24,7 @@
 
 ## フォルダ
 
-- `atomF/` … ゲーム「atomF」のスクリプト（タイトル・ゲーム進行・リザルト・撃ち出された雑魚 `enemy_launched.lua`）
+- `atomF/` … ゲーム「atomF」のスクリプト（タイトル・ゲーム進行・リザルト、雑魚の挙動 `enemy_behavior.lua`、撃ち出された雑魚の進行 `enemy_launched.lua`）
 - `Samples/` … 動作確認用のサンプル
 - `_api/` … 型定義（実行されない）
 - `Components/Draw/`・`Components/Upd/`・`Behaviors/` … エディタの「スクリプト」パネルから生成した雛形の出力先。

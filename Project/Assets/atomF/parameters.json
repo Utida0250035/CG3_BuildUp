@@ -77,6 +77,10 @@
       "shakeAmplitudeMeters": 0.1,
       "shakeAngularSpeed": 48.0
     },
+    "behavior": {
+      "mode": "lua",
+      "scriptPath": "atomF/enemy_behavior.lua"
+    },
     "shotReplacement": {
       "variantName": "runner",
       "flightSeconds": 1.0,
