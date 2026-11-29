@@ -3197,3 +3197,13 @@ develop 起点で再点検。雑魚 96 種（`enemy.variants`）、ボス Hp128�
 - 未実施: ビルド・実機確認（Linux 環境のため）。
 - 次の候補: Windows 環境で `buildDevelopment.cmd` によるビルド確認と難度・描画負荷の調整。
 - 備考: 作業ブランチは `work/atomf-1129c`（develop から作成）。企画書は `EditorAssets/Tools/ClaudeAI/docs/ideas/game_atomF.md`（指定の `.claude/ideas/` 配下には存在しない）。
+
+---
+
+## セッション 2026-11-29（atomF: 整合性点検のみ・スケジュール実行 その4）
+
+develop 起点で再点検。雑魚 96 種・ボス Hp128・1 ステージが企画書どおり実装済みで、新たな差分は無し。ビルド不可の環境（Linux）で未コンパイル変更を増やさないため、新規実装は見送った。
+
+- 未実施: ビルド・実機確認（Linux 環境のため）。
+- 次の候補: Windows 環境で `buildDevelopment.cmd` によるビルド確認と難度・描画負荷の調整。
+- 備考: 作業ブランチは `work/atomf-1129d`（develop から作成）。指定の `.claude/ideas/` 配下に企画書は無く `EditorAssets/Tools/ClaudeAI/docs/ideas/game_atomF.md` を参照した。
