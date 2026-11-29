@@ -805,9 +805,6 @@
     <ClCompile Include="Codes\Source\System\AtomF\CmpDrawAtomFPlayerAimCapsule.cpp">
       <Filter>Codes\Source\System\AtomF</Filter>
     </ClCompile>
-    <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFPlayerAimCapsuleHitSync.cpp">
-      <Filter>Codes\Source\System\AtomF</Filter>
-    </ClCompile>
     <ClCompile Include="Codes\Source\System\AtomF\AtomFPlayerAimCapsuleRayClamp.cpp">
       <Filter>Codes\Source\System\AtomF</Filter>
     </ClCompile>

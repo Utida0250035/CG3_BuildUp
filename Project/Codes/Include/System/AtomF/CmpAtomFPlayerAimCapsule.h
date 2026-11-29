@@ -8,6 +8,7 @@ namespace Atrum {
 class CmpAtomFPlayerAim;
 
 /// atomF 自機エイム中に XZ 上へ伸びるカプセル。壁・敵 Hit で長さをクランプする。
+/// 表示と狙い判定だけに使い、自機本体の当たり判定（CmpHitSphere）には含めない。
 class CmpAtomFPlayerAimCapsule final : public ComponentUpd {
 public:
   constexpr UpdCmpGroup UpdGroup() const override {

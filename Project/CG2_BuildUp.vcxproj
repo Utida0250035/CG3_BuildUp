@@ -556,7 +556,6 @@ xcopy /E /I /Y "$(ProjectDir)..\EditorAssets" "$(TargetDir)..\EditorAssets\"</Co
     <ClCompile Include="Codes\Source\System\AtomF\CmpDrawAtomFPlayerBulletPredictCapsule.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFPlayerAimCapsule.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\CmpDrawAtomFPlayerAimCapsule.cpp" />
-    <ClCompile Include="Codes\Source\System\AtomF\CmpAtomFPlayerAimCapsuleHitSync.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFPlayerAimCapsuleRayClamp.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFScenePlayerLocator.cpp" />
     <ClCompile Include="Codes\Source\System\AtomF\AtomFSceneEntityAdoptQueue.cpp" />
