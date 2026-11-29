@@ -27,10 +27,10 @@ function Write-State($obj) {
 }
 
 function Invoke-Git {
-    param([string[]]$Args)
-    & git @Args
+    param([string[]]$GitArgs)
+    & git @GitArgs
     if ($LASTEXITCODE -ne 0) {
-        throw "git $($Args -join ' ') failed (exit $LASTEXITCODE)"
+        throw "git $($GitArgs -join ' ') failed (exit $LASTEXITCODE)"
     }
 }
 
