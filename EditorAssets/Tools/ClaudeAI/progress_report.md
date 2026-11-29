@@ -3169,3 +3169,5 @@ develop 上で雑魚（全種 Hp1・耐久系なし）・ボス（Hp128）・演
 - Lua（ロジック）: `Project/Assets/Scripts/atomF/enemy_launched.lua`（飛行→停止→歩行ロック解除、爆散・吹き飛び・焦り中は進行停止）。スクリプトは `parameters.json` の `enemy.shotReplacement.scriptPath` で差し替え可能。型定義 `Scripts/_api/atomF.d.lua`。
 - 残課題: 既存の atomF の雑魚・ボスの挙動（C++ コンポーネント）は Lua 移行していない。移行方針は別途確認。
 - ビルド未実施・Lua 実行未確認・静的矛盾チェック済み（vcxproj 登録、宣言・実装・include の照合）。
+
+- 追記（同セッション）: roadmap の Script 節と `Project/Assets/Scripts/README.md` を実態に合わせて更新（ドキュメントのみ）。`CmpScriptUpd` によるランタイム読込・各バインダー・実利用を `[x]` にし、Draw／Behaviors 雛形の実行、ホットリロード、atomF 既存挙動の Lua 移行は `[-]`（保留）として明記。

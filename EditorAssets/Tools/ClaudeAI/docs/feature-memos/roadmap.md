@@ -557,7 +557,7 @@
 ### テキスト系（%変数名%テンプレ）
 - [x] Lua テンプレファイル（`EditorAssets/Templates/Lua/`・`manifest.json`）
 - [x] エディタ組み込み（`EditorLuaScriptScaffold`・ドック「スクリプト」・`Project/Assets/Scripts/` へ出力）
-- [-] ランタイム読込（Phase 2・Script 節）
+- [x] ランタイム読込（`CmpScriptUpd` が `onResolve` / `onUpdate` を実行・Script 節）。ただし雛形のうち更新コンポーネント相当のみ実行され、Draw／Behaviors の雛形は未読込
 
 
 ### ギャップスキャン追補（P0/P1）
@@ -697,10 +697,17 @@
 ## Script
 
 ### スクリプト(Lua)環境
-- [-] 依存: エンティティ API 安定・バインド方針
+- [x] LuaJIT ホスト（`LuaJitScriptHost`・`LuaSystem`・sol2）をエンジン起動時に初期化し、`Project/Assets/Scripts/` を `require` の検索パスへ追加
+- [x] `CmpScriptUpd` でエンティティ単位に Lua を実行（`onResolve(self)` / `onUpdate(dt, self)`・実行グループ指定可・状態はエンティティごとに独立・エラー時は当該スクリプトのみ無効化）
+- [x] エンティティ API バインド（`EntityLuaBinder`: `Vec3` / `Quat` / `Entity` ハンドル / `Entities.find*`・`spawn`・`destroy`・体力。型定義 `Scripts/_api/entity.d.lua`）
+- [x] エンジン API バインド（`EngineLuaBinder`: `Input`・`SceneFlow`・`Ui`）
+- [x] atomF 用バインド（`AtomFLuaBinder`: 撃ち出された雑魚の制御。型定義 `Scripts/_api/atomF.d.lua`）
+- [x] 実利用: atomF のタイトル／リザルト／ゲーム進行（`Scripts/atomF/*.lua`）、弾として撃ち出された雑魚の進行（`enemy_launched.lua`）
+- [-] 描画コンポーネント（Draw）・ビヘイビア（Behaviors）の雛形をランタイムで実行する（雛形生成のみで読込は未対応）
+- [-] atomF の雑魚・ボスの挙動は C++ コンポーネントのまま。Lua への移行は方針確認後（`game-logic-via-script.md`）
 
 ### Luaを用いて実行中に動的にコード追加／変更／削除
-- [-] 上記と一体・見送り
+- [-] 実行中のスクリプト再読込（ホットリロード）は未実装。ホストはエンティティ×スクリプト単位でモジュールをキャッシュし、`Entities.spawn` による生成は可能。見送り
 
 ## UX
 
